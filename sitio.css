@@ -1,52 +1,92 @@
-/* Shared by every page except the home. The strap is the header; screenshots hang from it like the bags of the logo. */
+/* One sheet for the whole site. The strap is the header of every page, and the bags hang from it as in the logo. */
 @font-face { font-family: Bricolage; src: url(/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-:root { --noche: #1b2a3a; --cuero: #9c4621; --hilo: #f3d9a4; --claro: #f7f3ea; --borde: clamp(1rem, 5vw, 3rem); }
+:root { --noche: #1b2a3a; --cuero: #9c4621; --tapa: #843817; --hilo: #f3d9a4; --claro: #f7f3ea; --borde: clamp(1rem, 5vw, 3rem); --ancho: calc(66rem + 2 * var(--borde)); }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
-body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; background: var(--claro); color: var(--noche); font: 400 1.0625rem/1.6 Bricolage, system-ui, sans-serif; overflow-wrap: break-word; }
+body { min-height: 100svh; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); background: var(--claro); color: var(--noche); font: 400 1.0625rem/1.6 Bricolage, system-ui, sans-serif; overflow-wrap: break-word; }
+main { width: 100%; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--cuero); text-underline-offset: .15em; }
 a:focus-visible { outline: 3px solid var(--cuero); outline-offset: 3px; }
 h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
-h2 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; }
 
-.banda { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between; background: var(--hilo); padding: .9rem var(--borde); }
-.banda img { width: 11rem; }
-.banda nav { display: flex; gap: 1.5rem; }
-.banda a, .pie a { color: inherit; }
+/* Strap and footer */
+.correa { background: var(--hilo); }
+.barra, .rotulo { width: 100%; max-width: var(--ancho); margin-inline: auto; padding-inline: var(--borde); }
+.barra { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: center; justify-content: space-between; padding-block: .9rem; }
+.logo img { width: 11rem; }
+.barra nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.barra a { color: inherit; text-decoration: none; }
+.barra nav a { padding-block: .25rem; }
+.barra a:hover { text-decoration: underline; }
+.barra [aria-current] { font-weight: 700; }
+.rotulo { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem); }
+.rotulo p { margin-top: .75rem; max-width: 38rem; font-size: 1.1875rem; }
+.pie { background: var(--noche); color: var(--claro); display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; padding: 1.5rem max(var(--borde), (100% - 66rem) / 2); font-size: 1rem; }
+.pie a { color: inherit; }
 
+/* Leather bag */
+.bolsa { position: relative; isolation: isolate; overflow: hidden; background: var(--cuero); color: var(--claro); border-radius: 0 0 var(--curva) var(--curva); --curva: clamp(2rem, 7vw, 4.5rem); }
+.bolsa::after { content: ""; position: absolute; inset: 0 .6rem .6rem; border: 2px dashed var(--hilo); border-top: 0; border-radius: 0 0 calc(var(--curva) - .6rem) calc(var(--curva) - .6rem); opacity: .55; pointer-events: none; }
+.bolsa a { color: inherit; }
+.bolsa a:focus-visible, .puertas a:focus-visible { outline-color: var(--hilo); }
+.fondo { background: var(--noche); padding: 0 var(--borde) clamp(2.5rem, 6vw, 5rem); }
+
+/* Home: the two bags are the menu and fill the screen */
+.home { background: var(--noche); }
+.home .barra { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 1rem clamp(1.5rem, 4vw, 2.5rem); }
+.home nav { order: -1; justify-self: end; }
+.home h1 { width: min(100%, 40rem); margin-inline: auto; }
+.puertas { max-width: var(--ancho); margin-inline: auto; padding: 0 var(--borde) clamp(2rem, 6vh, 4rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 7vw, 6rem); }
+.puertas .bolsa { min-height: 20rem; max-height: 34rem; display: grid; align-content: end; gap: .75rem; padding: 0 clamp(1.1rem, 4vw, 3rem) clamp(2.25rem, 6vw, 4rem); text-align: center; text-decoration: none; transform-origin: top; animation: caer .7s cubic-bezier(.3, 1.4, .5, 1) both; }
+.puertas .bolsa::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: min(42%, 34vw); background: var(--tapa); border-radius: 0 0 50% 50% / 0 0 45% 45%; transition: height .25s; }
+.puertas .bolsa:hover::before { height: min(34%, 28vw); }
+.puertas strong { font-size: clamp(1.15rem, 3.8vw, 2.25rem); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
+.puertas span { font-size: clamp(.95rem, 2vw, 1.1875rem); line-height: 1.35; }
+@keyframes caer { from { transform: scaleY(.55); } }
+
+/* Apps: a bag for each one; alone, it takes the whole width */
+.apps { max-width: 66rem; margin-inline: auto; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: clamp(1.5rem, 4vw, 2.5rem); }
+.apps .bolsa { display: grid; grid-template-rows: 1fr auto; --curva: 3rem; }
+.ficha { padding: 2rem 2rem 1.5rem; }
+.ficha h2 { margin-top: 1.25rem; }
+.ficha h2 a { text-decoration: none; }
+.ficha h2 a::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
+.bolsa:hover h2 a { text-decoration: underline; }
+.ficha p { margin-top: .6rem; max-width: 30rem; }
+.icono { width: 5rem; border-radius: 24%; }
+.estado { font-weight: 600; }
+.ficha .estado { color: var(--hilo); }
+.muestra { position: relative; z-index: 1; height: 15rem; margin-inline: 2.5rem; overflow: hidden; border-radius: 1.25rem 1.25rem 0 0; }
+.carta { max-width: 66rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) clamp(1.75rem, 6vw, 4rem) clamp(2.5rem, 7vw, 5rem); font-size: clamp(1.1875rem, 2.6vw, 1.5rem); line-height: 1.45; }
+.carta p { max-width: 38rem; }
+.carta p + p { margin-top: 1.75rem; }
+.bolsa .boton { display: inline-block; padding: .7rem 1.25rem; background: var(--hilo); color: var(--noche); font-size: 1.0625rem; font-weight: 600; text-decoration: none; border-radius: 0 0 1rem 1rem; }
+.bolsa .boton:hover { text-decoration: underline; }
+
+/* Page of an app */
+.tela { overflow: hidden; border-radius: 0 0 2.75rem 2.75rem; background: #1c1c1e; }
 .portada { background: var(--noche); color: var(--claro); padding-inline: var(--borde); }
-.portada > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21rem); gap: clamp(2rem, 7vw, 6rem); max-width: 66rem; margin-inline: auto; }
-.portada .dicho { padding-block: clamp(2.5rem, 7vw, 6rem); align-self: center; }
-.portada .icono { width: 5rem; border-radius: 1.25rem; margin-bottom: 1.25rem; }
+.portada > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: clamp(2rem, 7vw, 6rem); max-width: 66rem; margin-inline: auto; }
+.portada .dicho { padding-block: clamp(2.5rem, 6vw, 5rem); align-self: center; }
+.portada .icono { margin-bottom: 1.25rem; }
 .portada p { margin-top: 1.25rem; max-width: 34rem; font-size: 1.1875rem; }
-.portada .estado { display: inline-block; padding: .5rem 1.1rem; background: var(--hilo); color: var(--noche); font-size: 1.0625rem; font-weight: 600; border-radius: 0 0 1rem 1rem; }
-.bolsa { overflow: hidden; border-radius: 0 0 2.75rem 2.75rem; background: #1c1c1e; }
-.portada .bolsa { margin-bottom: clamp(2rem, 5vw, 4rem); }
-
-.partes { max-width: calc(66rem + 2 * var(--borde)); margin-inline: auto; padding: clamp(3rem, 8vw, 6rem) var(--borde); display: grid; gap: clamp(3rem, 8vw, 6rem); }
-.parte { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: clamp(1.5rem, 6vw, 5rem); align-items: center; }
-.parte p { margin-top: .9rem; max-width: 36rem; }
-.parte .bolsa { max-height: 27rem; }
-.parte .bolsa.abajo img { margin-top: -62%; }
+.portada .estado { color: var(--hilo); }
+.portada .tela { max-height: 36rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.partes { max-width: var(--ancho); margin-inline: auto; padding: clamp(2.5rem, 7vw, 5rem) var(--borde); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 4rem); }
+.parte .tela { max-height: 25rem; margin-bottom: 1.5rem; }
+.parte .abajo { display: flex; align-items: flex-end; }
+.parte p { margin-top: .75rem; }
 
 .lista { background: var(--hilo); padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
 .lista > div { max-width: 66rem; margin-inline: auto; }
-.cierre { max-width: calc(66rem + 2 * var(--borde)); margin-inline: auto; }
 .lista ul { columns: 2 20rem; column-gap: 4rem; padding: 0; margin-top: 1.25rem; list-style: none; }
 .lista li { break-inside: avoid; padding-block: .7rem; border-top: 2px dashed rgb(156 70 33 / .45); }
-.cierre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 7vw, 6rem); padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
+.cierre { max-width: calc(66rem + 2 * var(--borde)); margin-inline: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 7vw, 6rem); padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
 .cierre p { margin-top: .9rem; }
 
-.catalogo { max-width: calc(66rem + 2 * var(--borde)); margin-inline: auto; padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
-.catalogo > p { margin-top: 1rem; max-width: 38rem; font-size: 1.1875rem; }
-.catalogo ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(2rem, 6vw, 5rem); margin-top: 2rem; padding: 0; list-style: none; }
-.catalogo li { position: relative; display: grid; grid-template-columns: clamp(4.5rem, 18vw, 6.5rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 1.75rem); align-items: start; padding-block: 2rem; border-top: 2px dashed rgb(156 70 33 / .45); }
-.catalogo img { width: 100%; border-radius: 24%; }
-.catalogo h2 { font-size: 1.5rem; }
-.catalogo h2 a::after { content: ""; position: absolute; inset: 0; }
-.catalogo li p { margin-top: .4rem; }
-.catalogo .cuando { font-weight: 600; }
 
+/* Long text */
 .texto { max-width: 44rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) var(--borde) 5rem; }
 .texto h2 { margin: 2.75rem 0 .75rem; font-size: 1.5rem; }
 .texto p, .texto ul, .texto dl { margin-top: .75rem; }
@@ -56,12 +96,17 @@ h2 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; line-height: 1.15; l
 dt { margin-top: 1.25rem; font-weight: 700; }
 dd { margin: .15rem 0 0; }
 
-body > * { min-width: 0; width: 100%; }
-.pie { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; background: var(--noche); color: var(--claro); padding: 2rem var(--borde); font-size: 1rem; }
 
-@media (max-width: 44rem) {
-  .portada > div, .parte, .cierre { grid-template-columns: minmax(0, 1fr); }
-  .portada .dicho { padding-bottom: 0; }
-  .portada .bolsa { max-height: 30rem; }
-  .parte .bolsa { width: min(100%, 17rem); }
+@media (min-width: 48rem) {
+  .apps .bolsa:only-child { grid-column: 1 / -1; grid-template: auto / minmax(0, 1fr) minmax(0, 19rem); --curva: 4.5rem; }
+  .apps .bolsa:only-child .ficha { align-self: center; padding: 3rem 0 3.5rem 4rem; font-size: 1.1875rem; }
+  .apps .bolsa:only-child .icono { width: 6.5rem; }
+  .apps .bolsa:only-child h2 { font-size: 2.5rem; }
+  .apps .bolsa:only-child .muestra { height: 25rem; margin: 3rem 4rem 0 0; }
 }
+@media (max-width: 48rem) {
+  .portada > div, .partes, .cierre { grid-template-columns: minmax(0, 1fr); }
+  .portada .dicho { padding-bottom: 0; }
+  .portada .tela, .parte .tela { width: min(100%, 19rem); max-height: 26rem; }
+}
+@media (prefers-reduced-motion: reduce) { .bolsa { animation: none !important; } .bolsa::before { transition: none !important; } }
