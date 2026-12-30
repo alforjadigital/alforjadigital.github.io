@@ -2,7 +2,7 @@
 @font-face { font-family: Bricolage; src: url(/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 :root { --noche: #1b2a3a; --cuero: #9c4621; --hilo: #f3d9a4; --claro: #f7f3ea; --borde: clamp(1rem, 5vw, 3rem); }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
-body { background: var(--claro); color: var(--noche); font: 400 1.0625rem/1.6 Bricolage, system-ui, sans-serif; overflow-wrap: break-word; }
+body { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; background: var(--claro); color: var(--noche); font: 400 1.0625rem/1.6 Bricolage, system-ui, sans-serif; overflow-wrap: break-word; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--cuero); text-underline-offset: .15em; }
 a:focus-visible { outline: 3px solid var(--cuero); outline-offset: 3px; }
@@ -37,6 +37,16 @@ h2 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; line-height: 1.15; l
 .cierre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 7vw, 6rem); padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
 .cierre p { margin-top: .9rem; }
 
+.catalogo { max-width: calc(66rem + 2 * var(--borde)); margin-inline: auto; padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
+.catalogo > p { margin-top: 1rem; max-width: 38rem; font-size: 1.1875rem; }
+.catalogo ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); gap: 0 clamp(2rem, 6vw, 5rem); margin-top: 2rem; padding: 0; list-style: none; }
+.catalogo li { position: relative; display: grid; grid-template-columns: clamp(4.5rem, 18vw, 6.5rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 1.75rem); align-items: start; padding-block: 2rem; border-top: 2px dashed rgb(156 70 33 / .45); }
+.catalogo img { width: 100%; border-radius: 24%; }
+.catalogo h2 { font-size: 1.5rem; }
+.catalogo h2 a::after { content: ""; position: absolute; inset: 0; }
+.catalogo li p { margin-top: .4rem; }
+.catalogo .cuando { font-weight: 600; }
+
 .texto { max-width: 44rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) var(--borde) 5rem; }
 .texto h2 { margin: 2.75rem 0 .75rem; font-size: 1.5rem; }
 .texto p, .texto ul, .texto dl { margin-top: .75rem; }
@@ -46,6 +56,7 @@ h2 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; line-height: 1.15; l
 dt { margin-top: 1.25rem; font-weight: 700; }
 dd { margin: .15rem 0 0; }
 
+body > * { min-width: 0; width: 100%; }
 .pie { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; background: var(--noche); color: var(--claro); padding: 2rem var(--borde); font-size: 1rem; }
 
 @media (max-width: 44rem) {

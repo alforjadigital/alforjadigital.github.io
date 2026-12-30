@@ -39,12 +39,7 @@ a { color: var(--hilo); text-underline-offset: .15em; }
 a:focus-visible, .bolsa a:focus-visible::after { outline: 3px solid var(--hilo); outline-offset: 3px; }
 main { width: min(100%, 60rem); margin-inline: auto; padding: clamp(3rem, 9vw, 5.5rem) clamp(1rem, 5vw, 3rem); display: grid; gap: clamp(3rem, 8vw, 5rem); }
 h2 { font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
-h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
 section p { margin-top: .5rem; max-width: 38rem; }
-.apps { list-style: none; padding: 0; margin-top: 1.5rem; }
-.apps li { position: relative; display: grid; grid-template-columns: clamp(4rem, 14vw, 6rem) minmax(0, 1fr); gap: clamp(1rem, 4vw, 2rem); align-items: center; padding-block: 1.75rem; border-top: 2px dashed rgb(243 217 164 / .45); }
-.apps img { display: block; width: 100%; height: auto; border-radius: 24%; }
-.apps h3 a::after { content: ""; position: absolute; inset: 0; }
 footer { background: var(--hilo); color: var(--noche); padding: 1.5rem clamp(1rem, 5vw, 3rem); display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
 footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .bolsa { animation: none; } }
@@ -54,18 +49,11 @@ footer a { color: inherit; }
 <header>
   <div class="banda"><h1><img src="/logo.svg" width="2025" height="512" alt="Alforja Digital"></h1></div>
   <ul class="alforja bolsas">
-    <li class="bolsa"><p><a href="#aplicaciones">Aplicaciones</a></p></li>
+    <li class="bolsa"><p><a href="/apps/">Aplicaciones</a></p></li>
     <li class="bolsa"><p><a href="#pymes">Informática para&nbsp;pymes</a></p></li>
   </ul>
 </header>
 <main>
-  <section id="aplicaciones">
-    <h2>Aplicaciones</h2>
-    <p>Apps para Android que hacen su trabajo en tu teléfono, sin anuncios ni rastreo.</p>
-    <ul class="apps">
-      <li><img src="/apps/maps/img/icono.webp" width="192" height="192" alt=""><div><h3><a href="/apps/maps/">UltimateMaps</a></h3><p>Mapas, búsqueda y navegación con voz que funcionan sin conexión. Muy pronto en Google Play.</p></div></li>
-    </ul>
-  </section>
   <section id="pymes">
     <h2>Informática para pymes</h2>
     <p>Estamos preparando esta parte. Si necesitas algo, escríbenos a <a href="mailto:hola@alforjadigital.com">hola@alforjadigital.com</a>.</p>
