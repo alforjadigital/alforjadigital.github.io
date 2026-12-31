@@ -74,6 +74,7 @@ h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); font-weight: 700; line-height: 1.15
 .portada .estado { color: var(--hilo); }
 .portada .tela { max-height: 36rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
 .partes { max-width: var(--ancho); margin-inline: auto; padding: clamp(2.5rem, 7vw, 5rem) var(--borde); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 4rem); }
+.partes.dos { grid-template-columns: repeat(2, minmax(0, 20rem)); justify-content: center; }
 .parte .tela { max-height: 25rem; margin-bottom: 1.5rem; }
 .parte .abajo { display: flex; align-items: flex-end; }
 .parte p { margin-top: .75rem; }
@@ -105,7 +106,7 @@ dd { margin: .15rem 0 0; }
   .apps .bolsa:only-child .muestra { height: 25rem; margin: 3rem 4rem 0 0; }
 }
 @media (max-width: 48rem) {
-  .portada > div, .partes, .cierre { grid-template-columns: minmax(0, 1fr); }
+  .portada > div, .partes, .partes.dos, .cierre { grid-template-columns: minmax(0, 1fr); }
   .portada .dicho { padding-bottom: 0; }
   .portada .tela, .parte .tela { width: min(100%, 19rem); max-height: 26rem; }
 }
