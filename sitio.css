@@ -86,6 +86,14 @@ h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); font-weight: 700; line-height: 1.15
 .cierre { max-width: calc(66rem + 2 * var(--borde)); margin-inline: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(2rem, 7vw, 6rem); padding: clamp(2.5rem, 7vw, 5rem) var(--borde); }
 .cierre p { margin-top: .9rem; }
 
+/* Where to get it, and its code */
+.enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; }
+.enlaces .boton { padding: .7rem 1.25rem; background: var(--hilo); color: var(--noche); font-size: 1.0625rem; font-weight: 600; text-decoration: none; border-radius: 0 0 1rem 1rem; }
+.enlaces .boton:hover { text-decoration: underline; }
+.enlaces a:not(.boton) { color: inherit; }
+.codigo a { position: relative; z-index: 3; display: inline-block; padding-block: .35rem; color: var(--hilo); }
+.portada.sola > div { grid-template-columns: minmax(0, 1fr); }
+.portada.sola .dicho { padding-bottom: clamp(2.5rem, 6vw, 5rem); }
 
 /* Long text */
 .texto { max-width: 44rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) var(--borde) 5rem; }
