@@ -94,6 +94,16 @@ h2 { font-size: clamp(1.4rem, 4vw, 1.75rem); font-weight: 700; line-height: 1.15
 .codigo a { position: relative; z-index: 3; display: inline-block; padding-block: .35rem; color: var(--hilo); }
 .portada.sola > div { grid-template-columns: minmax(0, 1fr); }
 .portada.sola .dicho { padding-bottom: clamp(2.5rem, 6vw, 5rem); }
+/* Consulting */
+.servicios { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.servicios .ficha { padding-bottom: 3rem; }
+.servicios h2 { margin-top: 0; }
+.casos ul { margin-top: 1.25rem; padding: 0; list-style: none; }
+.casos li { padding-block: .7rem; border-top: 2px dashed rgb(156 70 33 / .45); }
+.lista .pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem clamp(2rem, 7vw, 6rem); }
+.pasos p { margin-top: .9rem; }
+.pasos .boton { display: inline-block; padding: .7rem 1.25rem; background: var(--cuero); color: var(--claro); font-weight: 600; text-decoration: none; border-radius: 0 0 1rem 1rem; }
+.pasos .boton:hover { text-decoration: underline; }
 
 /* Long text */
 .texto { max-width: 44rem; margin-inline: auto; padding: clamp(2rem, 6vw, 4rem) var(--borde) 5rem; }
