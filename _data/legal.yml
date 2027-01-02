@@ -10,6 +10,11 @@ correo: "hola@alforjadigital.com"
 telefono: ""
 registro: ""
 
+# Leyes y juzgados que se aplican.
+comunidad_es: "Comunidad de Madrid"
+comunidad_en: "Region of Madrid"
+juzgados: "Madrid"
+
 # Cuánto tiempo se guardan los correos de quien pregunta y no contrata.
 conservacion_es: "un año"
 conservacion_en: "one year"
