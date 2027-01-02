@@ -1,0 +1,19 @@
+# Datos legales de toda la web. Cambia aquí el valor entre comillas, guarda y la web se actualiza sola.
+# Lo que va entre corchetes está por rellenar. Este fichero es público, igual que las páginas que lo muestran.
+
+titular: "[Nombre y apellidos, o razón social]"
+nif: "[NIF]"
+domicilio: "[Calle, número, código postal, población y provincia]"
+correo: "hola@alforjadigital.com"
+
+# Opcionales: si los dejas vacíos, no salen.
+telefono: ""
+registro: ""
+
+# Cuánto tiempo se guardan los correos de quien pregunta y no contrata.
+conservacion_es: "un año"
+conservacion_en: "one year"
+
+# Fecha de la última revisión de los textos.
+fecha_es: "2 de enero de 2027"
+fecha_en: "2 January 2027"
