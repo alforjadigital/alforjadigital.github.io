@@ -21,20 +21,20 @@
 <link rel="stylesheet" href="/sitio.css?v=6">
 </head>
 <body>
-<header class="correa"><div class="barra"><a class="logo" href="/"><img src="/logo.svg" width="2025" height="512" alt="Alforja Digital"></a><nav><a href="/apps/">Aplicaciones</a><a href="/consultoria/">Consultoría</a><a href="/otras-actividades/">Otras actividades</a><a href="/en/privacy/" hreflang="en" lang="en">English</a></nav></div></header>
+<header class="correa"><div class="barra"><a class="logo" href="/"><img src="/logo.svg" width="2025" height="512" alt="Alforja Digital"></a><nav><a href="/apps/">Aplicaciones</a><a href="/otras-actividades/">Otras actividades</a><a href="/en/privacy/" hreflang="en" lang="en">English</a></nav></div></header>
 <main class="texto">
 <h1>Política de privacidad</h1>
 <p>En vigor desde el {{ site.data.legal.fecha_es }}.</p>
-<p class="resumen">Esta web no te pide datos, no usa cookies y no mide tus visitas. Solo tratamos tus datos si nos escribes, y únicamente para responderte y prestarte el servicio que pidas.</p>
+<p class="resumen">Esta web no te pide datos, no usa cookies y no mide tus visitas. Solo tratamos tus datos si nos escribes, y únicamente para responderte.</p>
 <h2>Responsable</h2>
 <dl>
 <dt>Titular</dt>
 <dd>{{ site.data.legal.titular }}</dd>
-<dt>NIF</dt>
+{% if site.data.legal.nif != "" %}<dt>NIF</dt>
 <dd>{{ site.data.legal.nif }}</dd>
-<dt>Domicilio</dt>
+{% endif %}{% if site.data.legal.domicilio != "" %}<dt>Domicilio</dt>
 <dd>{{ site.data.legal.domicilio }}</dd>
-<dt>Correo</dt>
+{% endif %}<dt>Correo</dt>
 <dd><a href="mailto:{{ site.data.legal.correo }}">{{ site.data.legal.correo }}</a></dd>
 {% if site.data.legal.telefono != "" %}<dt>Teléfono</dt>
 <dd>{{ site.data.legal.telefono }}</dd>
@@ -44,12 +44,10 @@
 <h2>Si nos escribes</h2>
 <p>Recibimos tu dirección de correo, tu nombre si lo pones y lo que nos cuentes. No envíes contraseñas ni datos delicados, como los de salud: no los necesitamos.</p>
 <ul>
-<li><strong>Para qué.</strong> Responderte y, si lo pides, prepararte una propuesta.</li>
-<li><strong>Por qué podemos.</strong> Porque nos lo pides, antes de un posible contrato (artículo 6.1.b del RGPD). Si tu mensaje es de otro tipo, por nuestro interés legítimo en atenderlo (artículo 6.1.f).</li>
-<li><strong>Cuánto tiempo.</strong> Si no contratas nada, hasta {{ site.data.legal.conservacion_es }} después del último mensaje.</li>
+<li><strong>Para qué.</strong> Responderte.</li>
+<li><strong>Por qué podemos.</strong> Por nuestro interés legítimo en atender tu mensaje (artículo 6.1.f del RGPD).</li>
+<li><strong>Cuánto tiempo.</strong> Hasta {{ site.data.legal.conservacion_es }} después del último mensaje.</li>
 </ul>
-<h2>Si contratas una consultoría</h2>
-<p>Usamos tus datos de contacto y de facturación para cumplir el contrato (artículo 6.1.b) y nuestras obligaciones fiscales y contables (artículo 6.1.c). Las facturas se guardan los seis años que exige el Código de Comercio.</p>
 <h2>Si solo visitas la web</h2>
 <p>La web está alojada en GitHub Pages. GitHub registra la dirección IP de cada visita por seguridad; nosotros no vemos ese registro. Lo explica en <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">su declaración de privacidad</a>.</p>
 <h2>Quién más recibe los datos</h2>
@@ -59,7 +57,7 @@
 <dt>GitHub, Inc. (Estados Unidos)</dt>
 <dd>Aloja la web. Está adherida al Marco de Privacidad de Datos entre la Unión Europea y Estados Unidos.</dd>
 <dt>Administraciones públicas</dt>
-<dd>Solo cuando la ley nos obliga, por ejemplo con las facturas.</dd>
+<dd>Solo cuando la ley nos obliga.</dd>
 </dl>
 <p>No vendemos tus datos, no los usamos para publicidad y no tomamos decisiones automáticas con ellos.</p>
 <h2>Tus derechos</h2>

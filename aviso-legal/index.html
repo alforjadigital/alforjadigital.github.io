@@ -21,20 +21,20 @@
 <link rel="stylesheet" href="/sitio.css?v=6">
 </head>
 <body>
-<header class="correa"><div class="barra"><a class="logo" href="/"><img src="/logo.svg" width="2025" height="512" alt="Alforja Digital"></a><nav><a href="/apps/">Aplicaciones</a><a href="/consultoria/">Consultoría</a><a href="/otras-actividades/">Otras actividades</a><a href="/en/legal-notice/" hreflang="en" lang="en">English</a></nav></div></header>
+<header class="correa"><div class="barra"><a class="logo" href="/"><img src="/logo.svg" width="2025" height="512" alt="Alforja Digital"></a><nav><a href="/apps/">Aplicaciones</a><a href="/otras-actividades/">Otras actividades</a><a href="/en/legal-notice/" hreflang="en" lang="en">English</a></nav></div></header>
 <main class="texto">
 <h1>Aviso legal</h1>
 <p>En vigor desde el {{ site.data.legal.fecha_es }}.</p>
 <h2>Quién está detrás</h2>
-<p>Alforja Digital es el nombre comercial con el que trabaja el titular de esta web, alforjadigital.com:</p>
+<p>Alforja Digital es el nombre con el que el titular de esta web, alforjadigital.com, publica sus aplicaciones:</p>
 <dl>
 <dt>Titular</dt>
 <dd>{{ site.data.legal.titular }}</dd>
-<dt>NIF</dt>
+{% if site.data.legal.nif != "" %}<dt>NIF</dt>
 <dd>{{ site.data.legal.nif }}</dd>
-<dt>Domicilio</dt>
+{% endif %}{% if site.data.legal.domicilio != "" %}<dt>Domicilio</dt>
 <dd>{{ site.data.legal.domicilio }}</dd>
-<dt>Correo</dt>
+{% endif %}<dt>Correo</dt>
 <dd><a href="mailto:{{ site.data.legal.correo }}">{{ site.data.legal.correo }}</a></dd>
 {% if site.data.legal.telefono != "" %}<dt>Teléfono</dt>
 <dd>{{ site.data.legal.telefono }}</dd>
@@ -42,16 +42,13 @@
 <dd>{{ site.data.legal.registro }}</dd>
 {% endif %}</dl>
 <h2>Para qué sirve esta web</h2>
-<p>Presenta nuestras aplicaciones para Android y nuestros servicios de consultoría. Puedes visitarla gratis y sin registrarte.</p>
-<h2>Si contratas una consultoría</h2>
-<p>La web no vende nada directamente. Si nos escribes y te interesa, antes de empezar recibirás por escrito qué haremos, cuánto durará y el precio total con impuestos. Solo hay contrato si lo aceptas.</p>
-<p>Si contratas a distancia como consumidor, tienes 14 días naturales para echarte atrás sin dar motivos. Si nos pides empezar antes de que acabe ese plazo y luego desistes, pagarás solo la parte ya hecha. Cuando el servicio se ha completado con tu acuerdo, ese derecho termina.</p>
+<p>Presenta nuestras aplicaciones libres para Android. No vende nada ni ofrece servicios. Puedes visitarla gratis y sin registrarte.</p>
 <h2>Aplicaciones y contenidos</h2>
 <p>Cada aplicación se ofrece con la licencia de software libre que indica su página en GitHub, que también fija sus garantías y sus límites. El nombre, el logotipo, los textos y las imágenes de esta web son de Alforja Digital o se usan con permiso de sus autores. Las demás marcas son de sus dueños.</p>
 <h2>Enlaces y responsabilidad</h2>
 <p>Enlazamos a páginas de otros, como GitHub o YouTube. No controlamos su contenido ni respondemos de él. Procuramos que la información de esta web sea correcta; si ves un error, escríbenos y lo corregiremos.</p>
 <h2>Ley aplicable</h2>
-<p>Se aplican las leyes de España y de la {{ site.data.legal.comunidad_es }}, donde trabajamos, vivas donde vivas. Cualquier conflicto se resolverá en los juzgados y tribunales de {{ site.data.legal.juzgados }}, salvo que la ley obligue a acudir a otros.</p>
+<p>Se aplican las leyes de España y de la {{ site.data.legal.comunidad_es }}, vivas donde vivas. Cualquier conflicto se resolverá en los juzgados y tribunales de {{ site.data.legal.juzgados }}, salvo que la ley obligue a acudir a otros.</p>
 </main>
 <footer class="pie"><p>© 2026 Alforja Digital</p><p><a href="mailto:hola@alforjadigital.com">hola@alforjadigital.com</a></p><p class="legal"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a></p></footer>
 </body>

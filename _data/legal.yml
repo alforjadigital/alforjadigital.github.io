@@ -2,11 +2,12 @@
 # Lo que va entre corchetes está por rellenar. Este fichero es público, igual que las páginas que lo muestran.
 
 titular: "[Nombre y apellidos, o razón social]"
-nif: "[NIF]"
-domicilio: "[Calle, número, código postal, población y provincia]"
 correo: "hola@alforjadigital.com"
 
-# Opcionales: si los dejas vacíos, no salen.
+# Opcionales: si los dejas vacíos, no salen. El NIF y el domicilio, solo los de una empresa:
+# este fichero es público y su historial guarda todo lo que se haya escrito alguna vez.
+nif: ""
+domicilio: ""
 telefono: ""
 registro: ""
 
@@ -15,7 +16,7 @@ comunidad_es: "Comunidad de Madrid"
 comunidad_en: "Region of Madrid"
 juzgados: "Madrid"
 
-# Cuánto tiempo se guardan los correos de quien pregunta y no contrata.
+# Cuánto tiempo se guardan los correos de quien nos escribe.
 conservacion_es: "un año"
 conservacion_en: "one year"
 
